@@ -1,6 +1,7 @@
 import { CalendarDateTime } from "@internationalized/date";
 import { formOptions } from "@tanstack/react-form";
 import z from "zod";
+import { focusFirstInvalidField } from "@9bar/toolkit/components/composed";
 import { METHOD_OPTIONS, VERDICT_OPTIONS } from "../../../../../utils/data";
 import type { LogGraph, RecipeGraph, Verdict } from "../../../../../utils/data";
 import { additionalDetailsDefaults } from "../sections/additional-details-fields";
@@ -88,4 +89,5 @@ export const logFormOpts = formOptions({
 	validators: {
 		onChange: logFormSchema,
 	},
+	onSubmitInvalid: ({ formApi }) => focusFirstInvalidField(formApi),
 });

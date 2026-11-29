@@ -1,5 +1,4 @@
 import { useStore } from "@tanstack/react-form";
-import type { RefObject } from "react";
 import { Button, DialogFooter, SelectItem } from "@9bar/toolkit/components";
 import { Form, withForm } from "@9bar/toolkit/components/composed";
 import { VERDICT_OPTIONS, buildRecipeGraph, recipes } from "../../../../utils/data";
@@ -16,13 +15,11 @@ import {
 import { brewParametersFields, BrewParametersFields } from "./sections/brew-parameters-fields";
 
 interface LogFormProps {
-	formRef: RefObject<HTMLFormElement | null>;
 	onCancel: () => void;
 	onLogAnother?: () => void;
 }
 
 const logFormProps: LogFormProps = {
-	formRef: { current: null },
 	onCancel: () => {},
 };
 
@@ -32,7 +29,7 @@ const noRecipeOptionLabel = "No recipe (quick log)";
 export const LogForm = withForm({
 	...logFormOpts,
 	props: logFormProps,
-	render: function Render({ form, formRef, onCancel, onLogAnother }) {
+	render: function Render({ form, onCancel, onLogAnother }) {
 		const method = useStore(form.store, (state) => state.values.method);
 		const recipeId = useStore(form.store, (state) => state.values.recipeId);
 
@@ -62,7 +59,7 @@ export const LogForm = withForm({
 		];
 
 		return (
-			<Form ref={formRef} validationBehavior="aria" onSubmit={() => void form.handleSubmit()}>
+			<Form id={form.formId} validationBehavior="aria" onSubmit={() => void form.handleSubmit()}>
 				<div className="-mx-4 no-scrollbar flex max-h-[50vh] flex-col gap-6 overflow-y-auto px-4">
 					<BasicInformationFields
 						form={form}

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import {
 	Dialog,
 	DialogCloseIconButton,
@@ -6,7 +6,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@9bar/toolkit/components";
-import { useAppForm } from "@9bar/toolkit/components/composed";
+import { focusField, useAppForm } from "@9bar/toolkit/components/composed";
 import { formatTimeOfDay } from "../../../../utils/format";
 import { logStubSave } from "../../../../utils/stub-save";
 import { LogForm } from "./log-form";
@@ -23,7 +23,6 @@ interface LogFormDialogProps {
 
 export const LogFormDialog = ({ defaultValues, mode, onDone }: LogFormDialogProps) => {
 	const [loggedAt, setLoggedAt] = useState<string | null>(null);
-	const formRef = useRef<HTMLFormElement>(null);
 
 	const form = useAppForm({
 		...logFormOpts,
@@ -33,8 +32,7 @@ export const LogFormDialog = ({ defaultValues, mode, onDone }: LogFormDialogProp
 			if (meta.intent === "log-another") {
 				setLoggedAt(formatTimeOfDay(value.shotAt));
 				form.reset({ ...value, shotAt: nowAsCalendarDateTime() });
-				// EXTERNAL(https://tanstack.com/form/latest/docs/framework/react/guides/focus-management): TanStack Form has no focus API; query the form element.
-				formRef.current?.querySelector<HTMLInputElement>(`[name="${grindSizeFieldName}"]`)?.focus();
+				focusField(form, grindSizeFieldName);
 				return;
 			}
 			onDone();
@@ -61,7 +59,6 @@ export const LogFormDialog = ({ defaultValues, mode, onDone }: LogFormDialogProp
 			<output className="sr-only">{loggedAt !== null ? `Logged at ${loggedAt}` : ""}</output>
 			<LogForm
 				form={form}
-				formRef={formRef}
 				onCancel={onDone}
 				onLogAnother={
 					mode === "create" ? () => void form.handleSubmit({ intent: "log-another" }) : undefined

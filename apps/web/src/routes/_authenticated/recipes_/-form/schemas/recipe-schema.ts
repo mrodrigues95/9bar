@@ -1,5 +1,6 @@
 import { formOptions } from "@tanstack/react-form";
 import z from "zod";
+import { focusFirstInvalidField } from "@9bar/toolkit/components/composed";
 import { METHOD_OPTIONS, RECIPE_STATUS_OPTIONS } from "../../../../../utils/data";
 import type { LogGraph, RecipeGraph, RecipeStatus } from "../../../../../utils/data";
 import { additionalDetailsDefaults } from "../sections/additional-details-fields";
@@ -68,4 +69,5 @@ export const recipeFormOpts = formOptions({
 	validators: {
 		onChange: recipeFormSchema,
 	},
+	onSubmitInvalid: ({ formApi }) => focusFirstInvalidField(formApi),
 });

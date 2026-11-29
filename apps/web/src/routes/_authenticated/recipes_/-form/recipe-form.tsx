@@ -31,6 +31,7 @@ export const RecipeForm = withForm({
 
 		return (
 			<Form
+				id={form.formId}
 				className="space-y-6"
 				validationBehavior="aria"
 				onSubmit={() => void form.handleSubmit()}

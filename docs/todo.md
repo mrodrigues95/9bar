@@ -36,10 +36,6 @@ Server fn that creates the recipe and attaches the source log to it. File: `apps
 
 Recipe and log menu actions still call `notImplemented`. Wire each one once its flow is decided. Files: `apps/web/src/routes/_authenticated/-recipe-actions/recipe-actions-menu.tsx`, `log-actions-menu.tsx`.
 
-### recipe-form-invalid-focus
-
-Submitting the recipe form with missing required fields marks them invalid but leaves focus on `body`; the spec's Feedback rule moves focus to the first invalid field. Found by the verify-web recipe-form journey. File: `apps/web/src/routes/_authenticated/recipes_/-form/recipe-form.tsx`.
-
 ### delete-keeps-logs
 
 The recipe delete dialog says it deletes the recipe and its logs. The spec's Delete flow names the log count and defaults to keeping the logs as quick logs, with deleting them a separate option. File: `apps/web/src/routes/_authenticated/-recipe-actions/recipe-actions-menu.tsx`.

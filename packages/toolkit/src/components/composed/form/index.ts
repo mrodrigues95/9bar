@@ -8,5 +8,6 @@ export * from "./fields/textarea-field";
 export * from "./form";
 export * from "./form-submit-button";
 export * from "./utils/errors";
+export * from "./utils/focus";
 export * from "./utils/form";
 export * from "./utils/form-context";
