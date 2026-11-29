@@ -72,7 +72,7 @@ export const TabsTrigger = ({ className, ...props }: TabsTriggerProps) => (
 				"text-xs font-medium text-foreground/60 transition-all",
 				"hover:text-foreground",
 				"focus-visible:border-ring focus-visible:outline-1 focus-visible:outline-ring",
-				"focus-visible:ring-[3px] focus-visible:ring-ring/50",
+				"focus-visible:ring-2 focus-visible:ring-ring/30",
 				"disabled:pointer-events-none disabled:opacity-50",
 				"has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1",
 				"data-disabled:pointer-events-none data-disabled:opacity-50",

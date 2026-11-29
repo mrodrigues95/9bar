@@ -242,7 +242,7 @@ export const CalendarCell = ({ className, children, ...props }: CalendarCellProp
 					"flex-col gap-1 border-0 leading-none font-normal",
 					"group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10",
 					"group-data-[focused=true]/day:border-ring",
-					"group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50",
+					"group-data-[focused=true]/day:ring-2 group-data-[focused=true]/day:ring-ring/30",
 					"data-selected:bg-primary data-selected:text-primary-foreground",
 					"dark:hover:text-foreground",
 					"[&>span]:text-xs [&>span]:opacity-70",
