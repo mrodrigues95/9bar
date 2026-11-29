@@ -44,10 +44,6 @@ The recipe delete dialog says it deletes the recipe and its logs. The spec's Del
 
 Log and recipe `onSubmit` receive raw form values, so a typed Dose arrives as the string `"18"` although the form types `dose` as `number` (`BrewParametersValues`); `coercedNumber` only runs in validation. Parse with the schema before handing values to the save once saves are real. Files: `apps/web/src/routes/_authenticated/recipes_/-form/log-form-dialog.tsx`, `apps/web/src/routes/_authenticated/recipes_/_form/new/route.tsx`.
 
-### shot-time-hydration-mismatch
-
-Every server-rendered Recipes list hydrates with a mismatch on "· Logged <date>": Node's ICU formats `3:10 AM` with U+202F before AM, Chromium with a plain space, and in production the server's timezone will also differ from the user's. Format shot times on the client, or render them in a fixed timezone and normalize the space. File: `apps/web/src/utils/format.ts`.
-
 ### logo
 
 Replace the "9" avatar with the real logo graphic. File: `apps/web/src/components/logo/logo.tsx`.

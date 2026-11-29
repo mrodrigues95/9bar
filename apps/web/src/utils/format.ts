@@ -2,13 +2,12 @@ import { DateFormatter, getLocalTimeZone } from "@internationalized/date";
 import type { CalendarDateTime } from "@internationalized/date";
 import type { BrewSnapshot } from "./data";
 
-const SHOT_AT_FORMATTER = new DateFormatter("en-US", {
+export const DATE_TIME_FORMAT: Intl.DateTimeFormatOptions = {
 	day: "numeric",
 	month: "short",
 	hour: "numeric",
 	minute: "2-digit",
-	hour12: true,
-});
+};
 
 const TIME_OF_DAY_FORMATTER = new DateFormatter("en-US", {
 	hour: "numeric",
@@ -23,9 +22,6 @@ const CHANGE_DATE_FORMATTER = new DateFormatter("en-US", {
 
 const formatParts = (parts: Array<Intl.DateTimeFormatPart>) =>
 	parts.map((part) => (part.type === "dayPeriod" ? part.value.toUpperCase() : part.value)).join("");
-
-export const formatShotAt = (shotAt: string) =>
-	formatParts(SHOT_AT_FORMATTER.formatToParts(new Date(shotAt)));
 
 export const formatTimeOfDay = (dateTime: CalendarDateTime) =>
 	formatParts(TIME_OF_DAY_FORMATTER.formatToParts(dateTime.toDate(getLocalTimeZone())));

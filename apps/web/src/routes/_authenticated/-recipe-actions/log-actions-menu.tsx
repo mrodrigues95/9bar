@@ -1,10 +1,9 @@
 import { BookmarkPlus, Paperclip, Pencil, Pin, Repeat, Trash2, Unlink } from "lucide-react";
 import { useState } from "react";
-import { ConfirmDialog } from "../../../components";
+import { ConfirmDialog, DateTime } from "../../../components";
 import { buildLogGraph, getLog } from "../../../utils/data";
 import type { Log, Recipe } from "../../../utils/data";
-import { formatShotAt } from "../../../utils/format";
-import { useConfirmDialogAction } from "../../../utils/hooks";
+import { useConfirmDialogAction, useDateTimeFormatter } from "../../../utils/hooks";
 import type { OpenConfirmDialog } from "../../../utils/hooks";
 import { logStubSave } from "../../../utils/stub-save";
 import { resolveActionDefinitions } from "./action-definitions";
@@ -20,9 +19,8 @@ type ActionRecipe = Pick<Recipe, "id" | "name" | "pinnedLogId">;
 interface LogActionContext {
 	log: ActionLog;
 	openConfirmDialog: OpenConfirmDialog;
+	formatDateTime: (isoDateTime: string) => string;
 }
-
-const getShotDescription = (log: ActionLog) => `your ${formatShotAt(log.shotAt)} shot`;
 
 const actions = {
 	edit: {
@@ -79,12 +77,19 @@ const actions = {
 			onAction: () => {
 				const currentReference =
 					recipe.pinnedLogId !== null ? getLog(recipe.pinnedLogId) : undefined;
-				const replacing = currentReference
-					? `, replacing ${getShotDescription(currentReference)}`
-					: "";
 				openConfirmDialog({
 					title: "Set as reference shot?",
-					description: `Your ${formatShotAt(log.shotAt)} shot becomes the reference for ${recipe.name}${replacing}. The recipe overview will show its values.`,
+					description: (
+						<>
+							Your <DateTime value={log.shotAt} /> shot becomes the reference for {recipe.name}
+							{currentReference && (
+								<>
+									, replacing your <DateTime value={currentReference.shotAt} /> shot
+								</>
+							)}
+							. The recipe overview will show its values.
+						</>
+					),
 					confirmButtonProps: { variant: "default", children: "Set as reference" },
 					onConfirm: () =>
 						logStubSave("Set as reference shot:", { logId: log.id, recipeId: recipe.id }),
@@ -99,10 +104,15 @@ const actions = {
 			label: "Detach from recipe",
 			icon: Unlink,
 			onAction: () => {
-				const reference = isReference ? " It will no longer be this recipe's reference shot." : "";
 				openConfirmDialog({
 					title: `Detach from ${recipe.name}?`,
-					description: `Your ${formatShotAt(log.shotAt)} shot moves to quick logs and keeps its values, verdict, and notes.${reference}`,
+					description: (
+						<>
+							Your <DateTime value={log.shotAt} /> shot moves to quick logs and keeps its values,
+							verdict, and notes.
+							{isReference && " It will no longer be this recipe's reference shot."}
+						</>
+					),
 					confirmButtonProps: { variant: "default", children: "Detach" },
 					onConfirm: () =>
 						logStubSave("Detached from recipe:", { logId: log.id, recipeId: recipe.id }),
@@ -111,7 +121,7 @@ const actions = {
 		}),
 	} satisfies ActionDefinition<AttachedLogActionContext>,
 	delete: {
-		build: ({ log, openConfirmDialog }) => ({
+		build: ({ log, openConfirmDialog, formatDateTime }) => ({
 			id: "delete",
 			kind: "action",
 			label: "Delete",
@@ -119,7 +129,7 @@ const actions = {
 			section: "danger",
 			onAction: () =>
 				openConfirmDialog({
-					title: `Delete ${getShotDescription(log)}?`,
+					title: `Delete your ${formatDateTime(log.shotAt)} shot?`,
 					description: "This permanently removes it from your brew log. It can't be undone.",
 					confirmButtonProps: { children: "Delete" },
 					onConfirm: notImplemented,
@@ -149,7 +159,8 @@ type LogActionsMenuProps =
 const useLogActionsMenu = (props: LogActionsMenuProps) => {
 	const { open, dialogProps } = useConfirmDialogAction();
 	const [isAttaching, setIsAttaching] = useState(false);
-	const context = { log: props.log, openConfirmDialog: open };
+	const formatDateTime = useDateTimeFormatter();
+	const context = { log: props.log, openConfirmDialog: open, formatDateTime };
 	const logGraph = isAttaching ? buildLogGraph(props.log.id) : undefined;
 
 	return {

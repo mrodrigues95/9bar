@@ -4,6 +4,7 @@ import { useDeferredValue } from "react";
 import { Badge, Text } from "@9bar/toolkit/components";
 import { LogActionsMenu } from "../../../-recipe-actions/log-actions-menu";
 import {
+	DateTime,
 	List,
 	ListLine,
 	ListMeta,
@@ -16,19 +17,20 @@ import {
 import { BREW_FIELD_ICONS } from "../../../../../utils/brew-fields";
 import { VERDICT_LABELS, grinderName, machineName } from "../../../../../utils/data";
 import type { Recipe } from "../../../../../utils/data";
-import { formatBrewTime, formatGrams, formatShotAt } from "../../../../../utils/format";
+import { formatBrewTime, formatGrams } from "../../../../../utils/format";
+import { useHydratedDateTime } from "../../../../../utils/hooks";
 import type { RecipeLogRow } from "./-recipe-logs-query";
 
 const LogRow = ({ row, recipe }: { row: RecipeLogRow; recipe: Recipe }) => {
 	const { log, snapshot, pinned } = row;
-	const shotAt = formatShotAt(log.shotAt);
+	const shotAt = useHydratedDateTime(log.shotAt);
 
 	return (
 		<ListRow>
 			<ListRowBody>
 				<ListRowHeading>
 					<Text variant="label" color="primary" className="truncate">
-						{shotAt}
+						<DateTime value={log.shotAt} />
 					</Text>
 					{!!pinned && (
 						<Badge variant="secondary">
@@ -52,7 +54,7 @@ const LogRow = ({ row, recipe }: { row: RecipeLogRow; recipe: Recipe }) => {
 					kind="attached-log"
 					log={log}
 					recipe={recipe}
-					label={`Actions for log from ${shotAt}`}
+					label={shotAt === undefined ? "Log actions" : `Actions for log from ${shotAt}`}
 				/>
 			</ListRowActions>
 		</ListRow>

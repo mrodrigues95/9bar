@@ -1,11 +1,10 @@
-import { getRouteApi } from "@tanstack/react-router";
+import { ClientOnly, getRouteApi } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Fragment, useDeferredValue } from "react";
 import { Text } from "@9bar/toolkit/components";
 import type { HistoryEvent } from "../../-recipe-history/history-events";
-import { List } from "../../../../../components";
+import { DateTime, List } from "../../../../../components";
 import { BREW_FIELD_ICONS, BREW_FIELD_LABELS } from "../../../../../utils/brew-fields";
-import { formatShotAt } from "../../../../../utils/format";
 
 const HistoryRow = ({ event }: { event: HistoryEvent }) => (
 	<li className="py-3">
@@ -39,12 +38,11 @@ const HistoryRow = ({ event }: { event: HistoryEvent }) => (
 				);
 			})}
 		</dl>
-		<time
-			dateTime={event.dateTime}
-			className="mt-1.5 block text-xs leading-normal text-muted-foreground italic"
-		>
-			Edited {formatShotAt(event.dateTime)}
-		</time>
+		<ClientOnly>
+			<p className="mt-1.5 text-xs leading-normal text-muted-foreground italic">
+				Edited <DateTime value={event.dateTime} />
+			</p>
+		</ClientOnly>
 	</li>
 );
 

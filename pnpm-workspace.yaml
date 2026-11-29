@@ -19,6 +19,7 @@ catalog:
   babel-plugin-react-compiler: ^1.0.0
   lucide-react: ^1.28.0
   react: ^19.2.8
+  react-aria: ^3.50.0
   react-aria-components: ^1.19.0
   react-dom: ^19.2.8
   tailwindcss: ^4.3.3

@@ -1,10 +1,11 @@
-import { getRouteApi } from "@tanstack/react-router";
+import { ClientOnly, getRouteApi } from "@tanstack/react-router";
 import { Fingerprint, Scale } from "lucide-react";
 import { useDeferredValue } from "react";
 import { Badge, Text } from "@9bar/toolkit/components";
 import { LogActionsMenu } from "../-recipe-actions/log-actions-menu";
 import { RecipeActionsMenu } from "../-recipe-actions/recipe-actions-menu";
 import {
+	DateTime,
 	Link,
 	List,
 	ListLine,
@@ -23,7 +24,7 @@ import {
 	machineName,
 } from "../../../utils/data";
 import type { BrewSnapshot } from "../../../utils/data";
-import { formatBrewTime, formatGrams, formatShotAt } from "../../../utils/format";
+import { formatBrewTime, formatGrams } from "../../../utils/format";
 import { ROW_KIND_NAMES } from "./-recipes-query";
 import type { RecipesListRow } from "./-recipes-query";
 
@@ -53,7 +54,12 @@ const DoseLine = ({ row, shotAt }: { row: RecipesListRow; shotAt?: string }) => 
 	<ListLine icon={Scale} mono>
 		{formatGrams(row.snapshot.dose)} → {formatGrams(row.snapshot.yield)} ·{" "}
 		{formatBrewTime(row.snapshot)}
-		{shotAt !== undefined && ` · Logged ${formatShotAt(shotAt)}`}
+		{shotAt !== undefined && (
+			<ClientOnly>
+				{" · Logged "}
+				<DateTime value={shotAt} />
+			</ClientOnly>
+		)}
 	</ListLine>
 );
 
