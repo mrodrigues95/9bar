@@ -20,8 +20,10 @@ import {
 	decodeFilters as decodeSharedFilters,
 	encodeFilters as encodeSharedFilters,
 	filterParamSchema,
+	filtersSchema,
 	matchesOperator,
 } from "../../../utils/filter-codec";
+import type { FilterState } from "../../../utils/filter-codec";
 import { paginate } from "../../../utils/paginate";
 import { simulateLatency } from "../../../utils/simulate-latency";
 import { toLabels } from "../../../utils/utils";
@@ -223,17 +225,13 @@ const FIELD_BY_FILTER_ID = new Map<string, (row: RecipesListRow) => string | nul
 	["grinder", (row) => row.snapshot.grinder],
 ]);
 
-const matchesFilters = (row: RecipesListRow, filters: ReadonlyArray<FilterBarFilterState>) =>
+const matchesFilters = (row: RecipesListRow, filters: ReadonlyArray<FilterState>) =>
 	filters.every((filter) => {
 		const readField = FIELD_BY_FILTER_ID.get(filter.filterId);
 		if (!readField) {
 			return true;
 		}
-		const value = readField(row);
-		if (value === null) {
-			return false;
-		}
-		return matchesOperator(filter.operatorId, filter.values, value);
+		return matchesOperator(filter.operatorId, filter.values, readField(row));
 	});
 
 const matchesQuery = (values: Array<string>, query: string) =>
@@ -269,7 +267,7 @@ interface ListRecipesInput {
 }
 
 export const listRecipes = createServerFn({ method: "GET" })
-	.validator((data: ListRecipesInput) => data)
+	.validator((data: ListRecipesInput) => ({ ...data, filters: filtersSchema.parse(data.filters) }))
 	.handler(async ({ data }) => {
 		await simulateLatency();
 

@@ -16,8 +16,10 @@ import {
 	decodeFilters,
 	encodeFilters,
 	filterParamSchema,
+	filtersSchema,
 	matchesOperator,
 } from "../../../../../utils/filter-codec";
+import type { FilterState } from "../../../../../utils/filter-codec";
 import { paginate } from "../../../../../utils/paginate";
 import { simulateLatency } from "../../../../../utils/simulate-latency";
 
@@ -70,7 +72,7 @@ export interface RecipeLogRow {
 	pinned: boolean;
 }
 
-const matchesLogFilters = (row: RecipeLogRow, filters: ReadonlyArray<FilterBarFilterState>) =>
+const matchesLogFilters = (row: RecipeLogRow, filters: ReadonlyArray<FilterState>) =>
 	filters.every((filter) => {
 		if (filter.filterId === "method") {
 			return matchesOperator(filter.operatorId, filter.values, row.snapshot.method);
@@ -89,7 +91,10 @@ interface ListRecipeLogsInput {
 }
 
 export const listRecipeLogs = createServerFn({ method: "GET" })
-	.validator((data: ListRecipeLogsInput) => data)
+	.validator((data: ListRecipeLogsInput) => ({
+		...data,
+		filters: filtersSchema.parse(data.filters),
+	}))
 	.handler(async ({ data }) => {
 		await simulateLatency();
 
