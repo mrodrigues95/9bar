@@ -43,15 +43,17 @@ const isId = (value: number | undefined): value is number =>
 export const Route = createFileRoute("/_authenticated/recipes_/_form/new")({
 	staticData: { breadcrumb: { label: "New" } },
 	validateSearch: z.object({
-		duplicateOf: z.coerce.number().int().positive().catch(Number.NaN).optional(),
-		fromLog: z.coerce.number().int().positive().catch(Number.NaN).optional(),
+		"duplicate-of": z.coerce.number().int().positive().catch(Number.NaN).optional(),
+		"from-log": z.coerce.number().int().positive().catch(Number.NaN).optional(),
 	}),
 	beforeLoad: ({ search }) => {
-		const duplicateOf = isId(search.duplicateOf) ? buildRecipeGraph(search.duplicateOf) : undefined;
-		const fromLog = isId(search.fromLog) ? buildLogGraph(search.fromLog) : undefined;
+		const duplicateOfId = search["duplicate-of"];
+		const fromLogId = search["from-log"];
+		const duplicateOf = isId(duplicateOfId) ? buildRecipeGraph(duplicateOfId) : undefined;
+		const fromLog = isId(fromLogId) ? buildLogGraph(fromLogId) : undefined;
 		if (
-			(isId(search.duplicateOf) && duplicateOf === undefined) ||
-			(isId(search.fromLog) && fromLog === undefined)
+			(isId(duplicateOfId) && duplicateOf === undefined) ||
+			(isId(fromLogId) && fromLog === undefined)
 		) {
 			throw redirect({ to: "/recipes", replace: true });
 		}

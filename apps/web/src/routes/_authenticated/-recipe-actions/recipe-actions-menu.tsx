@@ -33,7 +33,7 @@ const actions = {
 			kind: "link",
 			label: "Duplicate",
 			icon: Copy,
-			link: { to: "/recipes/new", search: { duplicateOf: String(recipe.id) } },
+			link: { to: "/recipes/new", search: { "duplicate-of": String(recipe.id) } },
 		}),
 	},
 	logAgain: {

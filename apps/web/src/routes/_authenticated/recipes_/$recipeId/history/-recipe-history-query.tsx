@@ -4,6 +4,7 @@ import type { FilterBarDefinition, FilterBarFilterState } from "@9bar/toolkit/co
 import { getRecipeHistoryEvents } from "../../-recipe-history/history-events";
 import type { HistoryEvent } from "../../-recipe-history/history-events";
 import { BREW_FIELD_LABELS, BREW_FIELDS } from "../../../../../utils/brew-fields";
+import type { BrewField } from "../../../../../utils/brew-fields";
 import {
 	DEFAULT_FILTER_OPERATOR_ID,
 	FILTER_OPERATOR_PAIRS,
@@ -17,6 +18,19 @@ import { simulateLatency } from "../../../../../utils/simulate-latency";
 
 export const HISTORY_PAGE_SIZE = 4;
 
+const BREW_FIELD_PARAMS = {
+	method: "method",
+	beans: "beans",
+	machine: "machine",
+	grinder: "grinder",
+	grindSize: "grind-size",
+	dose: "dose",
+	yield: "yield",
+	brewTime: "brew-time",
+	temperature: "temperature",
+	pressure: "pressure",
+} satisfies Record<BrewField, string>;
+
 export const HISTORY_FILTER_DEFINITIONS = [
 	{
 		id: "field",
@@ -27,7 +41,7 @@ export const HISTORY_FILTER_DEFINITIONS = [
 		defaultOperatorId: DEFAULT_FILTER_OPERATOR_ID,
 		operatorPairs: FILTER_OPERATOR_PAIRS,
 		options: BREW_FIELDS.map((field) => ({
-			id: field,
+			id: BREW_FIELD_PARAMS[field],
 			label: BREW_FIELD_LABELS[field],
 		})),
 	},
@@ -52,7 +66,9 @@ const matchesHistoryFilters = (event: HistoryEvent, filters: ReadonlyArray<Filte
 		if (filter.filterId !== "field") {
 			return true;
 		}
-		const isSelected = event.changes.some((change) => filter.values.includes(change.field));
+		const isSelected = event.changes.some((change) =>
+			filter.values.includes(BREW_FIELD_PARAMS[change.field]),
+		);
 		if (filter.operatorId === "is-not" || filter.operatorId === "is-none-of") {
 			return !isSelected;
 		}

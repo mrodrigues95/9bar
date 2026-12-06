@@ -55,7 +55,7 @@ const actions = {
 			kind: "link",
 			label: "Save as recipe",
 			icon: BookmarkPlus,
-			link: { to: "/recipes/new", search: { fromLog: String(log.id) } },
+			link: { to: "/recipes/new", search: { "from-log": String(log.id) } },
 		}),
 	} satisfies ActionDefinition<LogActionContext>,
 	attach: {
